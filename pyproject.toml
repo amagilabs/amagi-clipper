@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amagi-clipper"
+version = "0.1.0"
+description = "Turn a long podcast, webinar or stream VOD into vertical 9:16 clips with burned-in captions. Local faster-whisper + ffmpeg, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AmagiLabs (Amagisolutionsgroup, Inc.)", email = "dev@amagisolutionsgroup.com" }]
+keywords = ["podcast", "shorts", "clips", "whisper", "ffmpeg", "captions", "reels", "tiktok", "cli", "claude-code"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video :: Conversion",
+]
+dependencies = [
+    "faster-whisper>=1.0.0",
+    "av>=15.1.0,<19",
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/amagilabs/amagi-clipper"
+Source = "https://github.com/amagilabs/amagi-clipper"
+Issues = "https://github.com/amagilabs/amagi-clipper/issues"
+
+[project.scripts]
+amagi-clipper = "amagi_clipper.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
