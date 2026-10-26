@@ -22,8 +22,8 @@ def filter_graph(layout: str, width: int, height: int, ass_name: str, bg: str = 
                 f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
                 f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p,{subs}[v]")
     if layout == "audiogram":
-        wave_h = round(h * 0.2)
-        return (f"[0:a]showwaves=s={w}x{wave_h}:mode=cline:rate=30:colors=0xF8FAFC[wv];"
+        wave_h = round(h * 0.25)
+        return (f"[0:a]showwaves=s={w}x{wave_h}:mode=cline:scale=sqrt:rate=30:colors=0xF8FAFC[wv];"
                 f"color=c={bg}:s={w}x{h}:r=30[bg];"
                 f"[bg][wv]overlay=0:(H-h)/2:shortest=1,setsar=1,format=yuv420p,{subs}[v]")
     raise ValueError(f"unknown layout {layout!r}; pick one of {', '.join(LAYOUTS)}")

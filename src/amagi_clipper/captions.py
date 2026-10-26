@@ -6,7 +6,7 @@ import re
 STRIP_PUNCT = re.compile(r"^[\"'(\[]+|[\"')\],;:]+$")
 
 
-def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 16) -> list[list[dict]]:
+def chunk_words(words: list[dict], max_words: int = 3, max_chars: int = 14) -> list[list[dict]]:
     """Split words into short on-screen chunks. A chunk also ends after sentence punctuation."""
     chunks: list[list[dict]] = []
     cur: list[dict] = []
@@ -63,9 +63,13 @@ def hex_to_ass(color: str) -> str:
 
 
 def build_ass(words: list[dict], width: int, height: int, font: str = "Arial", font_size: int | None = None,
-              highlight: str = "#FFD400", upper: bool = True, clip_end: float | None = None) -> str:
-    """ASS subtitles with times relative to the clip start. Each chunk shows whole; the spoken word is highlighted."""
-    size = font_size or max(24, round(height * 0.045))
+              highlight: str = "#FFD400", upper: bool = True, clip_end: float | None = None,
+              headline: str | None = None) -> str:
+    """ASS subtitles with times relative to the clip start. Each chunk shows whole; the spoken word is highlighted.
+
+    `headline`, if given, sits at the top of the frame for the whole clip (used for audiogram clips).
+    """
+    size = font_size or max(24, round(height * 0.05))
     margin_v = round(height * 0.22)
     outline = max(2, round(size * 0.08))
     hl = hex_to_ass(highlight)
@@ -83,16 +87,22 @@ def build_ass(words: list[dict], width: int, height: int, font: str = "Arial", f
         "MarginR, MarginV, Encoding",
         f"Style: Caption,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,"
         f"{outline},0,2,60,60,{margin_v},1",
+        f"Style: Headline,{font},{round(size * 0.8)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,"
+        f"{max(1, outline // 2)},0,8,90,90,{round(height * 0.12)},1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    if headline:
+        end = clip_end if clip_end is not None else (words[-1]["end"] + 0.3 if words else 0.0)
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(end)},Headline,,0,0,0,,{ass_escape(headline)}")
     chunks = chunk_words(words)
     for ci, chunk in enumerate(chunks):
         nxt = chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else None
         chunk_end = chunk[-1]["end"] + 0.3
         if nxt is not None:
-            chunk_end = min(chunk_end, nxt)
+            # Hold the chunk through short pauses so captions don't blink off between phrases.
+            chunk_end = nxt if nxt - chunk[-1]["end"] < 1.0 else min(chunk_end, nxt)
         if clip_end is not None:
             chunk_end = min(chunk_end, clip_end)
         for wi, w in enumerate(chunk):

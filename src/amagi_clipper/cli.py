@@ -48,9 +48,10 @@ def build_parser() -> argparse.ArgumentParser:
                         "default: crop for video, audiogram for audio-only input")
     p.add_argument("--size", type=parse_size, default=(1080, 1920), help="output WIDTHxHEIGHT (default: 1080x1920)")
     p.add_argument("--font", default="Arial", help="caption font family (default: Arial)")
-    p.add_argument("--font-size", type=int, default=None, help="caption font size in pixels (default: 4.5%% of height)")
+    p.add_argument("--font-size", type=int, default=None, help="caption font size in pixels (default: 5%% of height)")
     p.add_argument("--highlight", default="#FFD400", help="color of the word being spoken (default: #FFD400)")
     p.add_argument("--no-upper", action="store_true", help="keep caption case as spoken instead of UPPERCASE")
+    p.add_argument("--no-headline", action="store_true", help="audiogram clips: leave out the hook headline at the top")
     p.add_argument("--transcript", type=Path, default=None, help="reuse a transcript.json from an earlier run instead of transcribing")
     p.add_argument("--dry-run", action="store_true", help="score and list clips, render nothing")
     p.add_argument("--version", action="version", version=f"amagi-clipper {__version__}")
@@ -159,7 +160,8 @@ def main(argv: list[str] | None = None) -> int:
             if not args.dry_run:
                 words = shift(clip.words, start)
                 ass = build_ass(words, width, height, args.font, args.font_size, args.highlight,
-                                upper=not args.no_upper, clip_end=end - start)
+                                upper=not args.no_upper, clip_end=end - start,
+                                headline=clip.hook if layout == "audiogram" and not args.no_headline else None)
                 log(f"rendering {stem} [{fmt_ts(start)}-{fmt_ts(end)}] score {clip.score:.1f}")
                 render_clip(src, start, end - start, layout, width, height, run_dir, stem, ass)
                 (run_dir / f"{stem}.srt").write_text(build_srt(words), encoding="utf-8")

@@ -123,3 +123,20 @@ def test_cut_points_pad_without_crossing_neighbours():
     assert 40.0 <= end < 40.2
     c2 = Clip(0.05, 30.0, [sent("x y z.")], prev_end=None, next_start=None)
     assert cut_points(c2, media_end=30.1) == (0.0, 30.1)
+
+
+def test_ending_penalizes_trailing_reply_question_and_signoff():
+    from amagi_clipper.score import score_ending
+
+    good = Clip(0, 30, [sent("Start where the idea starts."), sent("End where it lands.", 5)])
+    reply = Clip(0, 30, [sent("Start where the idea starts."), sent("It was.", 5)])
+    question = Clip(0, 30, [sent("Start where the idea starts."), sent("So how do you pick them?", 5)])
+    outro = Clip(0, 30, [sent("Start where the idea starts."), sent("Thanks for listening, see you soon.", 5)])
+    assert score_ending(good)[0] == 1.0
+    for bad in (reply, question, outro):
+        assert score_ending(bad)[0] < 1.0
+
+
+def test_intro_line_is_not_a_hook():
+    score, why = score_hook(sent("Welcome back to the show, everyone."))
+    assert score == 0.0 and "intro" in why[0]

@@ -65,3 +65,20 @@ def test_build_srt_numbered_blocks():
     srt = build_srt(WORDS)
     assert srt.startswith("1\n00:00:00,000 --> 00:00:01,500\nWhy do most clips fail?\n")
     assert "2\n00:00:02,000 --> 00:00:03,000\nBecause they start" in srt
+
+
+def test_build_ass_headline_spans_clip():
+    ass = build_ass(WORDS, 1080, 1920, clip_end=3.2, headline="Why do most clips fail?")
+    head = [l for l in ass.splitlines() if ",Headline," in l and l.startswith("Dialogue:")]
+    assert head == ["Dialogue: 1,0:00:00.00,0:00:03.20,Headline,,0,0,0,,Why do most clips fail?"]
+    assert "Headline" not in build_ass(WORDS, 1080, 1920).split("[Events]")[1]
+
+
+def test_build_ass_holds_chunk_through_short_pause():
+    # "fail?" ends at 1.5 and "Because" starts at 2.0: the gap is short, so "fail?" stays up until 2.0.
+    events = [l for l in build_ass(WORDS, 1080, 1920).splitlines() if l.startswith("Dialogue:")]
+    fail = next(e for e in events if "\c&H00D4FF&}FAIL?" in e)
+    assert ",0:00:02.00," in fail
+    gap = [w("one.", 0.0, 0.5), w("two", 3.0, 3.4)]
+    first = [l for l in build_ass(gap, 1080, 1920).splitlines() if l.startswith("Dialogue:")][0]
+    assert ",0:00:00.80," in first

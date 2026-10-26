@@ -33,6 +33,10 @@ NUMBER_WORDS = {
     "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
     "hundred", "thousand", "million", "billion", "percent", "half", "double",
 }
+# Show furniture: fine in the episode, dead weight in a clip.
+INTRO_PHRASES = ["welcome back", "welcome to", "today we're talking", "today we are talking", "in this episode"]
+OUTRO_PHRASES = ["thanks for listening", "thanks for watching", "see you next time", "that's it for",
+                 "that's all for", "subscribe", "until next time"]
 WORD_RE = re.compile(r"[a-z0-9']+")
 
 
@@ -120,6 +124,9 @@ def score_hook(first: Sentence) -> tuple[float, list[str]]:
         return 0.0, ["hook: empty first sentence"]
     if toks[0] in DANGLING:
         return 0.0, [f"hook: opens on '{toks[0]}', a weak first word"]
+    intro = next((p for p in INTRO_PHRASES if p in text), None)
+    if intro:
+        return 0.0, [f"hook: '{intro}' is show intro, not a hook"]
     if first.text.rstrip().endswith("?"):
         pts += 0.35
         why.append("hook: opens with a question (+)")
@@ -164,6 +171,26 @@ def score_standalone(clip: Clip) -> tuple[float, list[str]]:
     return pts, why
 
 
+def score_ending(clip: Clip) -> tuple[float, list[str]]:
+    """A clip should end where the idea lands, not on a reply, an open question or the sign-off."""
+    last = clip.sentences[-1]
+    text = clip.text.lower()
+    pts, why = 1.0, []
+    if len(clip.sentences) > 1 and last.text.rstrip().endswith("?"):
+        pts -= 0.6
+        why.append("ending: stops on an open question (-)")
+    if len(clip.sentences) > 1 and len(last.tokens) <= 3:
+        pts -= 0.5
+        why.append(f"ending: trails off on a short reply, '{last.text}' (-)")
+    outro = next((p for p in OUTRO_PHRASES if p in text), None)
+    if outro:
+        pts -= 0.6
+        why.append(f"ending: runs into the sign-off ('{outro}') (-)")
+    if pts >= 1.0:
+        why.append("ending: lands on a full statement (+)")
+    return max(0.0, pts), why
+
+
 def score_boundaries(clip: Clip, prev_end: float | None, next_start: float | None) -> tuple[float, list[str]]:
     pts, why = 0.0, []
     before = clip.start - prev_end if prev_end is not None else 99.0
@@ -181,7 +208,7 @@ def score_boundaries(clip: Clip, prev_end: float | None, next_start: float | Non
 
 def score_length(dur: float, min_len: float, max_len: float) -> tuple[float, list[str]]:
     span = max(max_len - min_len, 1e-6)
-    lo, hi = min_len + 0.25 * span, min_len + 0.55 * span
+    lo, hi = min_len + 0.1 * span, min_len + 0.6 * span
     if lo <= dur <= hi:
         return 1.0, [f"length: {dur:.0f}s sits in the {lo:.0f}-{hi:.0f}s sweet spot (+)"]
     edge = (lo - dur) / (lo - min_len) if dur < lo else (dur - hi) / (max_len - hi)
@@ -208,13 +235,14 @@ def score_delivery(clip: Clip) -> tuple[float, list[str]]:
     return max(0.0, pts), why
 
 
-WEIGHTS = {"hook": 30, "standalone": 25, "length": 15, "boundaries": 15, "delivery": 15}
+WEIGHTS = {"hook": 30, "standalone": 20, "ending": 15, "length": 10, "boundaries": 10, "delivery": 15}
 
 
 def score_clip(clip: Clip, prev_end: float | None, next_start: float | None, min_len: float, max_len: float) -> Clip:
     results = {
         "hook": score_hook(clip.sentences[0]),
         "standalone": score_standalone(clip),
+        "ending": score_ending(clip),
         "length": score_length(clip.duration, min_len, max_len),
         "boundaries": score_boundaries(clip, prev_end, next_start),
         "delivery": score_delivery(clip),
@@ -238,7 +266,7 @@ def rank(words: list[dict], n: int = 5, min_len: float = 20.0, max_len: float = 
         prev_end = sentences[i - 1].end if i > 0 else None
         next_start = sentences[j + 1].start if j + 1 < len(sentences) else None
         scored.append(score_clip(clip, prev_end, next_start, min_len, max_len))
-    scored.sort(key=lambda c: (-c.score, c.start))
+    scored.sort(key=lambda c: (-c.score, c.start, c.duration))
     picked: list[Clip] = []
     for c in scored:
         if len(picked) >= n:
