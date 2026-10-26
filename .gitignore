@@ -8,3 +8,4 @@ venv/
 build/
 dist/
 amagi_clipper_out/
+demo_out/

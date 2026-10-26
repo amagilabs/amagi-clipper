@@ -1,0 +1,1719 @@
+{
+ "language": "en",
+ "duration": 144.242,
+ "model": "small",
+ "words": [
+  {
+   "start": 0.0,
+   "end": 0.38,
+   "word": "Welcome"
+  },
+  {
+   "start": 0.38,
+   "end": 0.72,
+   "word": "back"
+  },
+  {
+   "start": 0.72,
+   "end": 0.92,
+   "word": "to"
+  },
+  {
+   "start": 0.92,
+   "end": 1.02,
+   "word": "the"
+  },
+  {
+   "start": 1.02,
+   "end": 1.26,
+   "word": "show."
+  },
+  {
+   "start": 2.14,
+   "end": 2.42,
+   "word": "Today"
+  },
+  {
+   "start": 2.42,
+   "end": 2.7,
+   "word": "we're"
+  },
+  {
+   "start": 2.7,
+   "end": 3.04,
+   "word": "talking"
+  },
+  {
+   "start": 3.04,
+   "end": 3.34,
+   "word": "about"
+  },
+  {
+   "start": 3.34,
+   "end": 3.6,
+   "word": "how"
+  },
+  {
+   "start": 3.6,
+   "end": 3.96,
+   "word": "small"
+  },
+  {
+   "start": 3.96,
+   "end": 4.58,
+   "word": "podcasts"
+  },
+  {
+   "start": 4.58,
+   "end": 5.2,
+   "word": "actually"
+  },
+  {
+   "start": 5.2,
+   "end": 5.54,
+   "word": "grow."
+  },
+  {
+   "start": 7.26,
+   "end": 7.58,
+   "word": "Yeah,"
+  },
+  {
+   "start": 8.0,
+   "end": 8.3,
+   "word": "so,"
+  },
+  {
+   "start": 8.8,
+   "end": 8.96,
+   "word": "um,"
+  },
+  {
+   "start": 9.42,
+   "end": 9.56,
+   "word": "I"
+  },
+  {
+   "start": 9.56,
+   "end": 9.76,
+   "word": "think"
+  },
+  {
+   "start": 9.76,
+   "end": 9.96,
+   "word": "we"
+  },
+  {
+   "start": 9.96,
+   "end": 10.16,
+   "word": "should"
+  },
+  {
+   "start": 10.16,
+   "end": 10.46,
+   "word": "start"
+  },
+  {
+   "start": 10.46,
+   "end": 10.66,
+   "word": "with"
+  },
+  {
+   "start": 10.66,
+   "end": 10.8,
+   "word": "the"
+  },
+  {
+   "start": 10.8,
+   "end": 11.12,
+   "word": "numbers"
+  },
+  {
+   "start": 11.12,
+   "end": 11.38,
+   "word": "from"
+  },
+  {
+   "start": 11.38,
+   "end": 11.7,
+   "word": "last"
+  },
+  {
+   "start": 11.7,
+   "end": 12.1,
+   "word": "month."
+  },
+  {
+   "start": 13.62,
+   "end": 14.2,
+   "word": "Sure."
+  },
+  {
+   "start": 15.06,
+   "end": 15.32,
+   "word": "We"
+  },
+  {
+   "start": 15.32,
+   "end": 15.5,
+   "word": "put"
+  },
+  {
+   "start": 15.5,
+   "end": 15.72,
+   "word": "out"
+  },
+  {
+   "start": 15.72,
+   "end": 15.98,
+   "word": "four"
+  },
+  {
+   "start": 15.98,
+   "end": 16.56,
+   "word": "episodes,"
+  },
+  {
+   "start": 17.02,
+   "end": 17.26,
+   "word": "and"
+  },
+  {
+   "start": 17.26,
+   "end": 17.46,
+   "word": "each"
+  },
+  {
+   "start": 17.46,
+   "end": 17.66,
+   "word": "one"
+  },
+  {
+   "start": 17.66,
+   "end": 17.88,
+   "word": "got"
+  },
+  {
+   "start": 17.88,
+   "end": 18.04,
+   "word": "a"
+  },
+  {
+   "start": 18.04,
+   "end": 18.22,
+   "word": "few"
+  },
+  {
+   "start": 18.22,
+   "end": 18.6,
+   "word": "hundred"
+  },
+  {
+   "start": 18.6,
+   "end": 19.02,
+   "word": "listens."
+  },
+  {
+   "start": 20.7,
+   "end": 21.16,
+   "word": "And"
+  },
+  {
+   "start": 21.16,
+   "end": 21.32,
+   "word": "that"
+  },
+  {
+   "start": 21.32,
+   "end": 21.46,
+   "word": "was"
+  },
+  {
+   "start": 21.46,
+   "end": 21.84,
+   "word": "mostly"
+  },
+  {
+   "start": 21.84,
+   "end": 22.08,
+   "word": "from"
+  },
+  {
+   "start": 22.08,
+   "end": 22.24,
+   "word": "the"
+  },
+  {
+   "start": 22.24,
+   "end": 22.66,
+   "word": "newsletter,"
+  },
+  {
+   "start": 23.2,
+   "end": 23.36,
+   "word": "I"
+  },
+  {
+   "start": 23.36,
+   "end": 23.66,
+   "word": "think."
+  },
+  {
+   "start": 25.2,
+   "end": 25.8,
+   "word": "Right."
+  },
+  {
+   "start": 27.46,
+   "end": 27.98,
+   "word": "Here's"
+  },
+  {
+   "start": 27.98,
+   "end": 28.1,
+   "word": "the"
+  },
+  {
+   "start": 28.1,
+   "end": 28.34,
+   "word": "truth"
+  },
+  {
+   "start": 28.34,
+   "end": 28.66,
+   "word": "nobody"
+  },
+  {
+   "start": 28.66,
+   "end": 29.08,
+   "word": "tells"
+  },
+  {
+   "start": 29.08,
+   "end": 29.3,
+   "word": "you"
+  },
+  {
+   "start": 29.3,
+   "end": 29.52,
+   "word": "about"
+  },
+  {
+   "start": 29.52,
+   "end": 29.9,
+   "word": "growing"
+  },
+  {
+   "start": 29.9,
+   "end": 30.08,
+   "word": "a"
+  },
+  {
+   "start": 30.08,
+   "end": 30.54,
+   "word": "podcast."
+  },
+  {
+   "start": 31.6,
+   "end": 31.76,
+   "word": "The"
+  },
+  {
+   "start": 31.76,
+   "end": 32.0,
+   "word": "full"
+  },
+  {
+   "start": 32.0,
+   "end": 32.48,
+   "word": "episode"
+  },
+  {
+   "start": 32.48,
+   "end": 32.74,
+   "word": "is"
+  },
+  {
+   "start": 32.74,
+   "end": 32.94,
+   "word": "not"
+  },
+  {
+   "start": 32.94,
+   "end": 33.14,
+   "word": "what"
+  },
+  {
+   "start": 33.14,
+   "end": 33.52,
+   "word": "brings"
+  },
+  {
+   "start": 33.52,
+   "end": 33.74,
+   "word": "new"
+  },
+  {
+   "start": 33.74,
+   "end": 34.06,
+   "word": "people"
+  },
+  {
+   "start": 34.06,
+   "end": 34.32,
+   "word": "in."
+  },
+  {
+   "start": 35.34,
+   "end": 35.54,
+   "word": "Short"
+  },
+  {
+   "start": 35.54,
+   "end": 35.88,
+   "word": "clips"
+  },
+  {
+   "start": 35.88,
+   "end": 36.18,
+   "word": "are."
+  },
+  {
+   "start": 37.14,
+   "end": 37.24,
+   "word": "A"
+  },
+  {
+   "start": 37.24,
+   "end": 37.4,
+   "word": "new"
+  },
+  {
+   "start": 37.4,
+   "end": 37.74,
+   "word": "listener"
+  },
+  {
+   "start": 37.74,
+   "end": 37.96,
+   "word": "will"
+  },
+  {
+   "start": 37.96,
+   "end": 38.18,
+   "word": "not"
+  },
+  {
+   "start": 38.18,
+   "end": 38.44,
+   "word": "commit"
+  },
+  {
+   "start": 38.44,
+   "end": 38.62,
+   "word": "an"
+  },
+  {
+   "start": 38.62,
+   "end": 38.82,
+   "word": "hour"
+  },
+  {
+   "start": 38.82,
+   "end": 39.02,
+   "word": "to"
+  },
+  {
+   "start": 39.02,
+   "end": 39.14,
+   "word": "a"
+  },
+  {
+   "start": 39.14,
+   "end": 39.36,
+   "word": "show"
+  },
+  {
+   "start": 39.36,
+   "end": 39.56,
+   "word": "they"
+  },
+  {
+   "start": 39.56,
+   "end": 39.74,
+   "word": "have"
+  },
+  {
+   "start": 39.74,
+   "end": 39.98,
+   "word": "never"
+  },
+  {
+   "start": 39.98,
+   "end": 40.26,
+   "word": "heard"
+  },
+  {
+   "start": 40.26,
+   "end": 40.54,
+   "word": "of."
+  },
+  {
+   "start": 41.18,
+   "end": 41.58,
+   "word": "But"
+  },
+  {
+   "start": 41.58,
+   "end": 41.72,
+   "word": "they"
+  },
+  {
+   "start": 41.72,
+   "end": 41.86,
+   "word": "will"
+  },
+  {
+   "start": 41.86,
+   "end": 42.16,
+   "word": "watch"
+  },
+  {
+   "start": 42.16,
+   "end": 42.48,
+   "word": "40"
+  },
+  {
+   "start": 42.48,
+   "end": 42.9,
+   "word": "seconds"
+  },
+  {
+   "start": 42.9,
+   "end": 43.12,
+   "word": "of"
+  },
+  {
+   "start": 43.12,
+   "end": 43.22,
+   "word": "a"
+  },
+  {
+   "start": 43.22,
+   "end": 43.36,
+   "word": "good"
+  },
+  {
+   "start": 43.36,
+   "end": 43.92,
+   "word": "conversation"
+  },
+  {
+   "start": 43.92,
+   "end": 44.38,
+   "word": "while"
+  },
+  {
+   "start": 44.38,
+   "end": 44.6,
+   "word": "they"
+  },
+  {
+   "start": 44.6,
+   "end": 44.9,
+   "word": "scroll."
+  },
+  {
+   "start": 45.84,
+   "end": 46.04,
+   "word": "If"
+  },
+  {
+   "start": 46.04,
+   "end": 46.24,
+   "word": "those"
+  },
+  {
+   "start": 46.24,
+   "end": 46.6,
+   "word": "40"
+  },
+  {
+   "start": 46.6,
+   "end": 47.04,
+   "word": "seconds"
+  },
+  {
+   "start": 47.04,
+   "end": 47.32,
+   "word": "make"
+  },
+  {
+   "start": 47.32,
+   "end": 47.48,
+   "word": "them"
+  },
+  {
+   "start": 47.48,
+   "end": 47.92,
+   "word": "curious,"
+  },
+  {
+   "start": 48.52,
+   "end": 48.68,
+   "word": "they"
+  },
+  {
+   "start": 48.68,
+   "end": 48.86,
+   "word": "go"
+  },
+  {
+   "start": 48.86,
+   "end": 49.04,
+   "word": "and"
+  },
+  {
+   "start": 49.04,
+   "end": 49.3,
+   "word": "find"
+  },
+  {
+   "start": 49.3,
+   "end": 49.5,
+   "word": "the"
+  },
+  {
+   "start": 49.5,
+   "end": 49.98,
+   "word": "episode."
+  },
+  {
+   "start": 50.74,
+   "end": 51.18,
+   "word": "So"
+  },
+  {
+   "start": 51.18,
+   "end": 51.44,
+   "word": "every"
+  },
+  {
+   "start": 51.44,
+   "end": 51.96,
+   "word": "episode"
+  },
+  {
+   "start": 51.96,
+   "end": 52.2,
+   "word": "you"
+  },
+  {
+   "start": 52.2,
+   "end": 52.5,
+   "word": "publish"
+  },
+  {
+   "start": 52.5,
+   "end": 52.84,
+   "word": "should"
+  },
+  {
+   "start": 52.84,
+   "end": 53.08,
+   "word": "come"
+  },
+  {
+   "start": 53.08,
+   "end": 53.26,
+   "word": "with"
+  },
+  {
+   "start": 53.26,
+   "end": 53.5,
+   "word": "five"
+  },
+  {
+   "start": 53.5,
+   "end": 53.7,
+   "word": "or"
+  },
+  {
+   "start": 53.7,
+   "end": 53.96,
+   "word": "six"
+  },
+  {
+   "start": 53.96,
+   "end": 54.28,
+   "word": "short"
+  },
+  {
+   "start": 54.28,
+   "end": 54.78,
+   "word": "clips,"
+  },
+  {
+   "start": 55.2,
+   "end": 55.42,
+   "word": "cut"
+  },
+  {
+   "start": 55.42,
+   "end": 55.66,
+   "word": "from"
+  },
+  {
+   "start": 55.66,
+   "end": 55.78,
+   "word": "the"
+  },
+  {
+   "start": 55.78,
+   "end": 56.02,
+   "word": "best"
+  },
+  {
+   "start": 56.02,
+   "end": 56.44,
+   "word": "moments."
+  },
+  {
+   "start": 58.04,
+   "end": 58.56,
+   "word": "That"
+  },
+  {
+   "start": 58.56,
+   "end": 58.82,
+   "word": "makes"
+  },
+  {
+   "start": 58.82,
+   "end": 59.22,
+   "word": "sense."
+  },
+  {
+   "start": 60.16,
+   "end": 60.48,
+   "word": "So"
+  },
+  {
+   "start": 60.48,
+   "end": 60.68,
+   "word": "how"
+  },
+  {
+   "start": 60.68,
+   "end": 60.84,
+   "word": "do"
+  },
+  {
+   "start": 60.84,
+   "end": 61.0,
+   "word": "you"
+  },
+  {
+   "start": 61.0,
+   "end": 61.22,
+   "word": "pick"
+  },
+  {
+   "start": 61.22,
+   "end": 61.38,
+   "word": "the"
+  },
+  {
+   "start": 61.38,
+   "end": 61.7,
+   "word": "moments?"
+  },
+  {
+   "start": 63.56,
+   "end": 63.94,
+   "word": "Well,"
+  },
+  {
+   "start": 64.44,
+   "end": 64.58,
+   "word": "it"
+  },
+  {
+   "start": 64.58,
+   "end": 64.98,
+   "word": "depends,"
+  },
+  {
+   "start": 65.52,
+   "end": 65.74,
+   "word": "um,"
+  },
+  {
+   "start": 66.16,
+   "end": 66.36,
+   "word": "on"
+  },
+  {
+   "start": 66.36,
+   "end": 66.48,
+   "word": "a"
+  },
+  {
+   "start": 66.48,
+   "end": 66.64,
+   "word": "lot"
+  },
+  {
+   "start": 66.64,
+   "end": 66.78,
+   "word": "of"
+  },
+  {
+   "start": 66.78,
+   "end": 67.1,
+   "word": "things,"
+  },
+  {
+   "start": 67.6,
+   "end": 67.9,
+   "word": "like,"
+  },
+  {
+   "start": 68.42,
+   "end": 68.58,
+   "word": "you"
+  },
+  {
+   "start": 68.58,
+   "end": 68.8,
+   "word": "know,"
+  },
+  {
+   "start": 69.24,
+   "end": 69.38,
+   "word": "the"
+  },
+  {
+   "start": 69.38,
+   "end": 69.7,
+   "word": "topic"
+  },
+  {
+   "start": 69.7,
+   "end": 69.92,
+   "word": "and"
+  },
+  {
+   "start": 69.92,
+   "end": 70.24,
+   "word": "stuff."
+  },
+  {
+   "start": 71.88,
+   "end": 72.4,
+   "word": "Okay."
+  },
+  {
+   "start": 73.98,
+   "end": 74.5,
+   "word": "Why"
+  },
+  {
+   "start": 74.5,
+   "end": 74.66,
+   "word": "do"
+  },
+  {
+   "start": 74.66,
+   "end": 74.92,
+   "word": "most"
+  },
+  {
+   "start": 74.92,
+   "end": 75.22,
+   "word": "clips"
+  },
+  {
+   "start": 75.22,
+   "end": 75.56,
+   "word": "fail?"
+  },
+  {
+   "start": 76.44,
+   "end": 76.82,
+   "word": "Because"
+  },
+  {
+   "start": 76.82,
+   "end": 77.08,
+   "word": "they"
+  },
+  {
+   "start": 77.08,
+   "end": 77.34,
+   "word": "start"
+  },
+  {
+   "start": 77.34,
+   "end": 77.56,
+   "word": "in"
+  },
+  {
+   "start": 77.56,
+   "end": 77.66,
+   "word": "the"
+  },
+  {
+   "start": 77.66,
+   "end": 77.88,
+   "word": "middle"
+  },
+  {
+   "start": 77.88,
+   "end": 78.06,
+   "word": "of"
+  },
+  {
+   "start": 78.06,
+   "end": 78.18,
+   "word": "a"
+  },
+  {
+   "start": 78.18,
+   "end": 78.4,
+   "word": "thought."
+  },
+  {
+   "start": 79.3,
+   "end": 79.5,
+   "word": "If"
+  },
+  {
+   "start": 79.5,
+   "end": 79.66,
+   "word": "the"
+  },
+  {
+   "start": 79.66,
+   "end": 79.88,
+   "word": "first"
+  },
+  {
+   "start": 79.88,
+   "end": 80.26,
+   "word": "words"
+  },
+  {
+   "start": 80.26,
+   "end": 80.44,
+   "word": "on"
+  },
+  {
+   "start": 80.44,
+   "end": 80.74,
+   "word": "screen"
+  },
+  {
+   "start": 80.74,
+   "end": 81.06,
+   "word": "are,"
+  },
+  {
+   "start": 81.46,
+   "end": 81.72,
+   "word": "and"
+  },
+  {
+   "start": 81.72,
+   "end": 81.96,
+   "word": "so"
+  },
+  {
+   "start": 81.96,
+   "end": 82.26,
+   "word": "that's"
+  },
+  {
+   "start": 82.26,
+   "end": 82.5,
+   "word": "why,"
+  },
+  {
+   "start": 82.88,
+   "end": 83.04,
+   "word": "the"
+  },
+  {
+   "start": 83.04,
+   "end": 83.26,
+   "word": "viewer"
+  },
+  {
+   "start": 83.26,
+   "end": 83.56,
+   "word": "has"
+  },
+  {
+   "start": 83.56,
+   "end": 83.8,
+   "word": "no"
+  },
+  {
+   "start": 83.8,
+   "end": 84.16,
+   "word": "idea"
+  },
+  {
+   "start": 84.16,
+   "end": 84.36,
+   "word": "what"
+  },
+  {
+   "start": 84.36,
+   "end": 84.56,
+   "word": "you"
+  },
+  {
+   "start": 84.56,
+   "end": 84.72,
+   "word": "are"
+  },
+  {
+   "start": 84.72,
+   "end": 85.08,
+   "word": "talking"
+  },
+  {
+   "start": 85.08,
+   "end": 85.46,
+   "word": "about,"
+  },
+  {
+   "start": 85.94,
+   "end": 86.18,
+   "word": "and"
+  },
+  {
+   "start": 86.18,
+   "end": 86.34,
+   "word": "they"
+  },
+  {
+   "start": 86.34,
+   "end": 86.62,
+   "word": "swipe"
+  },
+  {
+   "start": 86.62,
+   "end": 86.98,
+   "word": "away."
+  },
+  {
+   "start": 87.92,
+   "end": 88.04,
+   "word": "A"
+  },
+  {
+   "start": 88.04,
+   "end": 88.24,
+   "word": "good"
+  },
+  {
+   "start": 88.24,
+   "end": 88.46,
+   "word": "clip"
+  },
+  {
+   "start": 88.46,
+   "end": 88.8,
+   "word": "opens"
+  },
+  {
+   "start": 88.8,
+   "end": 89.02,
+   "word": "with"
+  },
+  {
+   "start": 89.02,
+   "end": 89.18,
+   "word": "a"
+  },
+  {
+   "start": 89.18,
+   "end": 89.36,
+   "word": "line"
+  },
+  {
+   "start": 89.36,
+   "end": 89.54,
+   "word": "that"
+  },
+  {
+   "start": 89.54,
+   "end": 89.78,
+   "word": "makes"
+  },
+  {
+   "start": 89.78,
+   "end": 90.08,
+   "word": "sense"
+  },
+  {
+   "start": 90.08,
+   "end": 90.28,
+   "word": "on"
+  },
+  {
+   "start": 90.28,
+   "end": 90.42,
+   "word": "its"
+  },
+  {
+   "start": 90.42,
+   "end": 90.68,
+   "word": "own."
+  },
+  {
+   "start": 91.58,
+   "end": 91.74,
+   "word": "It"
+  },
+  {
+   "start": 91.74,
+   "end": 92.02,
+   "word": "asks"
+  },
+  {
+   "start": 92.02,
+   "end": 92.2,
+   "word": "a"
+  },
+  {
+   "start": 92.2,
+   "end": 92.58,
+   "word": "question,"
+  },
+  {
+   "start": 93.1,
+   "end": 93.32,
+   "word": "or"
+  },
+  {
+   "start": 93.32,
+   "end": 93.46,
+   "word": "it"
+  },
+  {
+   "start": 93.46,
+   "end": 93.7,
+   "word": "makes"
+  },
+  {
+   "start": 93.7,
+   "end": 93.9,
+   "word": "a"
+  },
+  {
+   "start": 93.9,
+   "end": 94.06,
+   "word": "bold"
+  },
+  {
+   "start": 94.06,
+   "end": 94.46,
+   "word": "claim,"
+  },
+  {
+   "start": 94.9,
+   "end": 95.12,
+   "word": "and"
+  },
+  {
+   "start": 95.12,
+   "end": 95.28,
+   "word": "then"
+  },
+  {
+   "start": 95.28,
+   "end": 95.42,
+   "word": "the"
+  },
+  {
+   "start": 95.42,
+   "end": 95.68,
+   "word": "rest"
+  },
+  {
+   "start": 95.68,
+   "end": 95.84,
+   "word": "of"
+  },
+  {
+   "start": 95.84,
+   "end": 95.94,
+   "word": "the"
+  },
+  {
+   "start": 95.94,
+   "end": 96.16,
+   "word": "clip"
+  },
+  {
+   "start": 96.16,
+   "end": 96.46,
+   "word": "pays"
+  },
+  {
+   "start": 96.46,
+   "end": 96.64,
+   "word": "it"
+  },
+  {
+   "start": 96.64,
+   "end": 96.88,
+   "word": "off."
+  },
+  {
+   "start": 97.84,
+   "end": 98.12,
+   "word": "Start"
+  },
+  {
+   "start": 98.12,
+   "end": 98.38,
+   "word": "where"
+  },
+  {
+   "start": 98.38,
+   "end": 98.56,
+   "word": "the"
+  },
+  {
+   "start": 98.56,
+   "end": 98.9,
+   "word": "idea"
+  },
+  {
+   "start": 98.9,
+   "end": 99.42,
+   "word": "starts,"
+  },
+  {
+   "start": 100.02,
+   "end": 100.62,
+   "word": "and"
+  },
+  {
+   "start": 100.62,
+   "end": 100.86,
+   "word": "where"
+  },
+  {
+   "start": 100.86,
+   "end": 101.02,
+   "word": "it"
+  },
+  {
+   "start": 101.02,
+   "end": 101.4,
+   "word": "lands."
+  },
+  {
+   "start": 102.98,
+   "end": 103.46,
+   "word": "That"
+  },
+  {
+   "start": 103.46,
+   "end": 103.62,
+   "word": "is"
+  },
+  {
+   "start": 103.62,
+   "end": 104.06,
+   "word": "exactly"
+  },
+  {
+   "start": 104.06,
+   "end": 104.32,
+   "word": "what"
+  },
+  {
+   "start": 104.32,
+   "end": 104.48,
+   "word": "we"
+  },
+  {
+   "start": 104.48,
+   "end": 104.66,
+   "word": "did"
+  },
+  {
+   "start": 104.66,
+   "end": 104.9,
+   "word": "wrong"
+  },
+  {
+   "start": 104.9,
+   "end": 105.2,
+   "word": "last"
+  },
+  {
+   "start": 105.2,
+   "end": 105.6,
+   "word": "year."
+  },
+  {
+   "start": 107.18,
+   "end": 107.54,
+   "word": "It"
+  },
+  {
+   "start": 107.54,
+   "end": 107.82,
+   "word": "was."
+  },
+  {
+   "start": 109.46,
+   "end": 109.98,
+   "word": "Stop"
+  },
+  {
+   "start": 109.98,
+   "end": 110.34,
+   "word": "paying"
+  },
+  {
+   "start": 110.34,
+   "end": 110.74,
+   "word": "$30"
+  },
+  {
+   "start": 110.74,
+   "end": 111.24,
+   "word": "a"
+  },
+  {
+   "start": 111.24,
+   "end": 111.42,
+   "word": "month"
+  },
+  {
+   "start": 111.42,
+   "end": 111.64,
+   "word": "for"
+  },
+  {
+   "start": 111.64,
+   "end": 111.88,
+   "word": "clip"
+  },
+  {
+   "start": 111.88,
+   "end": 112.5,
+   "word": "software."
+  },
+  {
+   "start": 112.5,
+   "end": 113.06,
+   "word": "You"
+  },
+  {
+   "start": 113.06,
+   "end": 113.96,
+   "word": "already"
+  },
+  {
+   "start": 113.96,
+   "end": 114.26,
+   "word": "have"
+  },
+  {
+   "start": 114.26,
+   "end": 114.38,
+   "word": "the"
+  },
+  {
+   "start": 114.38,
+   "end": 114.8,
+   "word": "recording."
+  },
+  {
+   "start": 115.78,
+   "end": 115.92,
+   "word": "A"
+  },
+  {
+   "start": 115.92,
+   "end": 116.12,
+   "word": "free"
+  },
+  {
+   "start": 116.12,
+   "end": 116.4,
+   "word": "tool"
+  },
+  {
+   "start": 116.4,
+   "end": 116.62,
+   "word": "on"
+  },
+  {
+   "start": 116.62,
+   "end": 116.76,
+   "word": "your"
+  },
+  {
+   "start": 116.76,
+   "end": 116.96,
+   "word": "own"
+  },
+  {
+   "start": 116.96,
+   "end": 117.42,
+   "word": "computer"
+  },
+  {
+   "start": 117.42,
+   "end": 117.68,
+   "word": "can"
+  },
+  {
+   "start": 117.68,
+   "end": 118.3,
+   "word": "transcribe"
+  },
+  {
+   "start": 118.3,
+   "end": 118.54,
+   "word": "it,"
+  },
+  {
+   "start": 118.94,
+   "end": 119.24,
+   "word": "find"
+  },
+  {
+   "start": 119.24,
+   "end": 119.42,
+   "word": "the"
+  },
+  {
+   "start": 119.42,
+   "end": 119.74,
+   "word": "parts"
+  },
+  {
+   "start": 119.74,
+   "end": 119.94,
+   "word": "that"
+  },
+  {
+   "start": 119.94,
+   "end": 120.22,
+   "word": "stand"
+  },
+  {
+   "start": 120.22,
+   "end": 120.6,
+   "word": "alone,"
+  },
+  {
+   "start": 121.14,
+   "end": 121.3,
+   "word": "and"
+  },
+  {
+   "start": 121.3,
+   "end": 121.52,
+   "word": "cut"
+  },
+  {
+   "start": 121.52,
+   "end": 121.68,
+   "word": "them"
+  },
+  {
+   "start": 121.68,
+   "end": 121.88,
+   "word": "into"
+  },
+  {
+   "start": 121.88,
+   "end": 122.16,
+   "word": "vertical"
+  },
+  {
+   "start": 122.16,
+   "end": 122.72,
+   "word": "videos"
+  },
+  {
+   "start": 122.72,
+   "end": 122.94,
+   "word": "with"
+  },
+  {
+   "start": 122.94,
+   "end": 123.26,
+   "word": "captions."
+  },
+  {
+   "start": 124.4,
+   "end": 124.54,
+   "word": "The"
+  },
+  {
+   "start": 124.54,
+   "end": 124.86,
+   "word": "captions"
+  },
+  {
+   "start": 124.86,
+   "end": 125.3,
+   "word": "matter"
+  },
+  {
+   "start": 125.3,
+   "end": 125.6,
+   "word": "more"
+  },
+  {
+   "start": 125.6,
+   "end": 125.76,
+   "word": "than"
+  },
+  {
+   "start": 125.76,
+   "end": 125.92,
+   "word": "you"
+  },
+  {
+   "start": 125.92,
+   "end": 126.24,
+   "word": "think,"
+  },
+  {
+   "start": 126.68,
+   "end": 127.0,
+   "word": "because"
+  },
+  {
+   "start": 127.0,
+   "end": 127.36,
+   "word": "most"
+  },
+  {
+   "start": 127.36,
+   "end": 127.72,
+   "word": "people"
+  },
+  {
+   "start": 127.72,
+   "end": 128.1,
+   "word": "watch"
+  },
+  {
+   "start": 128.1,
+   "end": 128.28,
+   "word": "with"
+  },
+  {
+   "start": 128.28,
+   "end": 128.42,
+   "word": "the"
+  },
+  {
+   "start": 128.42,
+   "end": 128.68,
+   "word": "sound"
+  },
+  {
+   "start": 128.68,
+   "end": 129.0,
+   "word": "off."
+  },
+  {
+   "start": 129.88,
+   "end": 130.18,
+   "word": "Three"
+  },
+  {
+   "start": 130.18,
+   "end": 130.48,
+   "word": "short"
+  },
+  {
+   "start": 130.48,
+   "end": 130.8,
+   "word": "clips"
+  },
+  {
+   "start": 130.8,
+   "end": 131.02,
+   "word": "a"
+  },
+  {
+   "start": 131.02,
+   "end": 131.16,
+   "word": "week"
+  },
+  {
+   "start": 131.16,
+   "end": 131.36,
+   "word": "will"
+  },
+  {
+   "start": 131.36,
+   "end": 131.52,
+   "word": "do"
+  },
+  {
+   "start": 131.52,
+   "end": 131.76,
+   "word": "more"
+  },
+  {
+   "start": 131.76,
+   "end": 131.94,
+   "word": "for"
+  },
+  {
+   "start": 131.94,
+   "end": 132.08,
+   "word": "a"
+  },
+  {
+   "start": 132.08,
+   "end": 132.34,
+   "word": "small"
+  },
+  {
+   "start": 132.34,
+   "end": 132.68,
+   "word": "show"
+  },
+  {
+   "start": 132.68,
+   "end": 132.86,
+   "word": "than"
+  },
+  {
+   "start": 132.86,
+   "end": 133.08,
+   "word": "one"
+  },
+  {
+   "start": 133.08,
+   "end": 133.34,
+   "word": "long"
+  },
+  {
+   "start": 133.34,
+   "end": 133.86,
+   "word": "episode"
+  },
+  {
+   "start": 133.86,
+   "end": 134.12,
+   "word": "with"
+  },
+  {
+   "start": 134.12,
+   "end": 134.34,
+   "word": "no"
+  },
+  {
+   "start": 134.34,
+   "end": 134.68,
+   "word": "clips"
+  },
+  {
+   "start": 134.68,
+   "end": 134.88,
+   "word": "at"
+  },
+  {
+   "start": 134.88,
+   "end": 135.14,
+   "word": "all."
+  },
+  {
+   "start": 136.66,
+   "end": 137.22,
+   "word": "Okay,"
+  },
+  {
+   "start": 137.7,
+   "end": 138.04,
+   "word": "that's"
+  },
+  {
+   "start": 138.04,
+   "end": 138.12,
+   "word": "it"
+  },
+  {
+   "start": 138.12,
+   "end": 138.26,
+   "word": "for"
+  },
+  {
+   "start": 138.26,
+   "end": 138.44,
+   "word": "this"
+  },
+  {
+   "start": 138.44,
+   "end": 138.72,
+   "word": "week."
+  },
+  {
+   "start": 139.3,
+   "end": 139.86,
+   "word": "Thanks"
+  },
+  {
+   "start": 139.86,
+   "end": 140.14,
+   "word": "for"
+  },
+  {
+   "start": 140.14,
+   "end": 140.48,
+   "word": "listening,"
+  },
+  {
+   "start": 141.06,
+   "end": 141.24,
+   "word": "and"
+  },
+  {
+   "start": 141.24,
+   "end": 141.48,
+   "word": "we'll"
+  },
+  {
+   "start": 141.48,
+   "end": 141.66,
+   "word": "see"
+  },
+  {
+   "start": 141.66,
+   "end": 141.82,
+   "word": "you"
+  },
+  {
+   "start": 141.82,
+   "end": 142.0,
+   "word": "next"
+  },
+  {
+   "start": 142.0,
+   "end": 142.42,
+   "word": "time."
+  }
+ ],
+ "source": "demo_episode.m4a",
+ "source_size": 737239
+}
