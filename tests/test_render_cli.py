@@ -156,3 +156,23 @@ def test_end_to_end_with_whisper(tmp_path, capsys):
     assert len(report["clips"]) == 2
     hooks = " ".join(c["hook"].lower() for c in report["clips"])
     assert "truth" in hooks or "clips fail" in hooks or "stop paying" in hooks
+
+
+def test_transcribe_falls_back_to_cpu_when_auto_gpu_fails(monkeypatch):
+    from amagi_clipper import media
+
+    monkeypatch.setattr(media, "pick_device", lambda d: ("cuda", "float16"))
+    calls = []
+
+    def run(wav, model, dev, compute, lang):
+        calls.append(dev)
+        if dev == "cuda":
+            raise RuntimeError("Library libcublas.so.12 is not found or cannot be loaded")
+        return {"language": "en", "duration": 1.0, "model": model, "words": []}
+
+    assert media.transcribe(Path("x.wav"), "tiny", "auto", run=run)["model"] == "tiny"
+    assert calls == ["cuda", "cpu"]
+    calls.clear()
+    with pytest.raises(RuntimeError):
+        media.transcribe(Path("x.wav"), "tiny", "cuda", run=run)
+    assert calls == ["cuda"]

@@ -63,6 +63,8 @@ caption files.
   clean pauses, filler words, pace), not an LLM judging what is funny or
   insightful. Review the picks before posting.
 - `crop` is a center crop. It does not track faces.
+- If the GPU is present but its CUDA libraries are missing, it logs that and
+  falls back to the CPU.
 - Whisper on CPU is slow: `small` can take longer than the recording
   itself. With an NVIDIA GPU it is much faster. `--model tiny` or `base`
   trades accuracy for speed.

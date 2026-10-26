@@ -97,11 +97,9 @@ def pick_device(device: str) -> tuple[str, str]:
     return device, ("float16" if device == "cuda" else "int8")
 
 
-def transcribe(wav: Path, model_size: str = "small", device: str = "auto", language: str | None = None) -> dict:
-    """Transcribe with word timestamps. Returns {'language', 'duration', 'words': [...]}."""
+def _run_whisper(wav: Path, model_size: str, dev: str, compute: str, language: str | None) -> dict:
     from faster_whisper import WhisperModel
 
-    dev, compute = pick_device(device)
     log(f"loading faster-whisper '{model_size}' on {dev} ({compute}); the first run downloads the model")
     model = WhisperModel(model_size, device=dev, compute_type=compute)
     segments, info = model.transcribe(load_wav(wav), language=language, vad_filter=True, word_timestamps=True)
@@ -113,6 +111,23 @@ def transcribe(wav: Path, model_size: str = "small", device: str = "auto", langu
                 words.append({"start": round(float(w.start), 3), "end": round(float(w.end), 3), "word": text})
         log(f"transcribed to {fmt_ts(seg.end)}")
     return {"language": info.language, "duration": round(float(info.duration), 3), "model": model_size, "words": words}
+
+
+def transcribe(wav: Path, model_size: str = "small", device: str = "auto", language: str | None = None,
+               run=_run_whisper) -> dict:
+    """Transcribe with word timestamps. Returns {'language', 'duration', 'model', 'words': [...]}.
+
+    With device 'auto', a GPU that is present but unusable (missing cuBLAS/cuDNN, out of memory)
+    falls back to the CPU instead of failing the run.
+    """
+    dev, compute = pick_device(device)
+    try:
+        return run(wav, model_size, dev, compute, language)
+    except RuntimeError as e:
+        if device != "auto" or dev != "cuda":
+            raise
+        log(f"GPU failed ({str(e).strip()[:120]}); falling back to CPU")
+        return run(wav, model_size, "cpu", "int8", language)
 
 
 def fmt_ts(seconds: float) -> str:
