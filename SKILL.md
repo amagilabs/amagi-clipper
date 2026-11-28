@@ -14,7 +14,7 @@ locally, calls no LLM, and needs no API key. It needs ffmpeg on PATH.
 ## How to invoke
 
 ```
-amagi-clipper <file> [-o OUTDIR] [-n 5] [--min 20] [--max 75] [--layout auto|crop|blur|audiogram] [--model small] [--dry-run]
+amagi-clipper <file> [-o OUTDIR] [-n 5] [--min 20] [--max 75] [--layout auto|crop|face|blur|audiogram] [--model small] [--dry-run]
 ```
 
 Run it through Bash or PowerShell. Examples:
@@ -51,6 +51,11 @@ caption files.
 
 - `crop` (default for video): fills the 9:16 frame from the center. Good
   for a single speaker on camera.
+- `face`: fills the 9:16 frame and follows the biggest face. Use it when a
+  single speaker sits off-center. Needs the optional OpenCV extra
+  (`pip install "amagi-clipper[face]"`, or
+  `pipx inject amagi-clipper opencv-python-headless`) and downloads a small
+  face model on first use.
 - `blur`: the whole 16:9 picture sits over a blurred copy of itself.
   Better for two-shot or screen-share recordings where a center crop
   would cut someone off.
@@ -63,6 +68,8 @@ caption files.
   clean pauses, filler words, pace), not an LLM judging what is funny or
   insightful. Review the picks before posting.
 - `crop` is a center crop. It does not track faces.
+- `face` follows the biggest face, not whoever is talking. It jumps
+  left or right without panning.
 - If the GPU is present but its CUDA libraries are missing, it logs that and
   falls back to the CPU.
 - Whisper on CPU is slow: `small` can take longer than the recording

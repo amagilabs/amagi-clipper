@@ -1,4 +1,4 @@
-"""Face-following framing for --layout face.
+"""Face-following framing for --layout face (the biggest face, not necessarily the one talking).
 
 A few frames per second are checked for faces. The 9:16 window holds still until
 the face being followed has clearly moved for about a second, then jumps to it.

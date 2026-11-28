@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"], help="where whisper runs (default: auto, uses an NVIDIA GPU if present)")
     p.add_argument("--language", default=None, help="spoken language code such as en; default: detect")
     p.add_argument("--layout", default="auto", choices=("auto",) + LAYOUTS,
-                   help="crop = fill the frame from the center, face = fill the frame and follow the speaker's face, "
+                   help="crop = fill the frame from the center, face = fill the frame and follow the biggest face, "
                         "blur = whole picture over a blurred copy, audiogram = waveform; "
                         "default: crop for video, audiogram for audio-only input")
     p.add_argument("--face-model", type=Path, default=None,

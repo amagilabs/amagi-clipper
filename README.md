@@ -25,7 +25,7 @@ You also need [ffmpeg](https://ffmpeg.org/) on your PATH. Python 3.10 or newer. 
 ## Usage
 
 ```
-amagi-clipper <file> [-o OUTDIR] [-n 5] [--min 20] [--max 75] [--layout auto|crop|blur|audiogram] [--model small] [--dry-run]
+amagi-clipper <file> [-o OUTDIR] [-n 5] [--min 20] [--max 75] [--layout auto|crop|face|blur|audiogram] [--model small] [--dry-run]
 ```
 
 | Option | What it does |
@@ -33,7 +33,8 @@ amagi-clipper <file> [-o OUTDIR] [-n 5] [--min 20] [--max 75] [--layout auto|cro
 | `-o`, `--outdir` | Where run folders go (default `amagi_clipper_out`) |
 | `-n`, `--count` | How many clips to cut (default 5) |
 | `--min`, `--max` | Shortest and longest clip in seconds (default 20 and 75) |
-| `--layout` | `crop` fills the frame from the center, `blur` puts the whole picture over a blurred copy, `audiogram` draws a waveform. Default: `crop` for video, `audiogram` for audio-only |
+| `--layout` | `crop` fills the frame from the center, `face` fills the frame and follows a face (see below), `blur` puts the whole picture over a blurred copy, `audiogram` draws a waveform. Default: `crop` for video, `audiogram` for audio-only |
+| `--face-model` | With `--layout face`: path to a YuNet `.onnx` model you downloaded yourself |
 | `--model` | faster-whisper size: `tiny`, `base`, `small` (default), `medium`, `large-v3` |
 | `--device` | `auto` (default), `cpu`, or `cuda` |
 | `--language` | Spoken language code such as `en` (default: detect) |
@@ -50,6 +51,9 @@ Examples:
 # Five clips from a video podcast, center-cropped
 amagi-clipper episode42.mp4
 
+# One speaker sitting off to the side: keep their face in the frame
+amagi-clipper episode42.mp4 --layout face
+
 # A two-person or screen-share recording: keep the whole picture
 amagi-clipper webinar.mp4 --layout blur -n 3
 
@@ -58,6 +62,27 @@ amagi-clipper episode42.mp4 --dry-run
 ```
 
 Transcription is the slow step, so the transcript is cached in the run folder. Run the same file again with a different `-n`, `--min`, `--max`, or `--layout` and Whisper is skipped.
+
+## Follow a face
+
+`--layout face` is for landscape video where the speaker is not in the middle. It needs OpenCV, which is an optional extra:
+
+```
+pipx install "amagi-clipper[face]"
+```
+
+From a clone, use `pipx install ".[face]"`. If amagi-clipper is already installed with pipx, run `pipx inject amagi-clipper opencv-python-headless`.
+
+How it frames each clip:
+
+- It looks for faces in 5 frames per second and follows the biggest one. It stays with that face unless another is clearly bigger.
+- The crop holds still while the face stays close to where it was. Once the face has been somewhere else for about a second, the crop jumps there. If the footage has a camera cut at that point, the jump lands on the cut.
+- If it finds no face in a clip, you get the center crop.
+- The positions it used are saved per clip under `framing` in `clips.json`.
+
+The first run downloads OpenCV's [YuNet face model](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) (MIT license, about 230 KB), checks it against a fixed SHA-256, and keeps it in `~/.cache/amagi-clipper` (set `AMAGI_CLIPPER_CACHE` to move it). To use a copy you already have, pass `--face-model` or set `AMAGI_CLIPPER_FACE_MODEL`. Detection runs on your computer.
+
+Face tracking adds time. On a 4-core test PC, a 14 second clip from a 1080p source took 23 to 40 seconds to cut with `face` and 8 to 15 seconds with `crop`.
 
 ## Real output
 
@@ -121,7 +146,9 @@ Then ask Claude to "cut five clips from episode42.mp4". It runs `amagi-clipper` 
 ## Limitations
 
 - Scoring is a heuristic, not an LLM. It finds clean, self-contained stretches with a strong first line. It cannot tell whether a joke lands. Watch the clips before you post them.
-- `crop` is a fixed center crop with no face tracking. If the speaker sits off-center, use `--layout blur`.
+- `crop` is a fixed center crop. If the speaker sits off-center, use `--layout face` or `--layout blur`.
+- `face` follows the biggest face, whether or not that person is talking. With two people far apart, use `--layout blur`.
+- `face` moves left and right only, and it jumps without panning. We have tested it on generated test footage with OpenCV 5.1.0, not yet on real multi-camera recordings.
 - Whisper on a CPU is slow. On our busy test PC, `small` ran slower than real time. `--model base` or `tiny` is faster but less accurate, and an NVIDIA GPU is much faster.
 - The demo episode is synthesized speech written for the test. Real conversations are messier, so expect to see more picks you would skip.
 
