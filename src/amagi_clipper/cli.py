@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
                 if detector:
                     positions, seen = follow_face(src.resolve(), start, end - start, detector)
                     log(f"{stem}: face in {seen:.0%} of samples, {len(positions)} framing position(s)"
-                        if positions else f"{stem}: no face found, using the center crop")
+                        if positions else f"{stem}: no steady face found, using the center crop")
                 log(f"rendering {stem} [{fmt_ts(start)}-{fmt_ts(end)}] score {clip.score:.1f}")
                 render_clip(src, start, end - start, layout, width, height, run_dir, stem, ass, positions=positions)
                 (run_dir / f"{stem}.srt").write_text(build_srt(words), encoding="utf-8")

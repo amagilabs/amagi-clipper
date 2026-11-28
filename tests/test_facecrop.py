@@ -2,6 +2,7 @@
 
 The stand-in treats a bright square as the face, so nothing is downloaded and OpenCV is not needed.
 """
+import http.client
 import io
 import json
 import shutil
@@ -13,8 +14,8 @@ import pytest
 
 from amagi_clipper import cli, facecrop
 from amagi_clipper.captions import build_ass
-from amagi_clipper.facecrop import (FaceCropUnavailable, Move, crop_x_expr, follow_face, parse_cuts, pick_face,
-                                    plan_moves, read_ppm_stream, scene_cuts, time_moves)
+from amagi_clipper.facecrop import (MAX_POSITIONS, FaceCropUnavailable, Move, crop_x_expr, follow_face,
+                                    parse_cuts, pick_face, plan_moves, read_ppm_stream, scene_cuts, time_moves)
 from amagi_clipper.render import filter_graph, render_clip
 from test_render_cli import fake_words, make_media, needs_ffmpeg
 
@@ -79,7 +80,28 @@ def test_parse_cuts():
 def test_crop_expr_single_and_switching():
     assert crop_x_expr([(0.0, 0.25)]) == "clip((0.2500)*iw-ow/2,0,iw-ow)"
     expr = crop_x_expr([(0.0, 0.25), (2.0, 0.75), (4.0, 0.5)])
-    assert expr == "clip((0.2500*lt(t,1.999)+0.7500*gte(t,1.999)*lt(t,3.999)+0.5000*gte(t,3.999))*iw-ow/2,0,iw-ow)"
+    assert expr == ("clip(((0.2500*lt(t,1.999))+(0.7500*gte(t,1.999)*lt(t,3.999)+0.5000*gte(t,3.999)))"
+                    "*iw-ow/2,0,iw-ow)")
+
+
+def test_plan_ignores_a_lone_false_hit():
+    assert plan_moves([None] * 100 + [0.9] + [None] * 200) == []
+
+
+def test_plan_does_not_add_up_sightings_far_apart():
+    moves = plan_moves([0.3] * 10 + [0.8] + [None] * 200 + [0.8] * 5, fps=5)
+    assert [m.x for m in moves] == [0.3, 0.8]
+    assert moves[1].seen_at == pytest.approx(211 / 5)    # not the lone hit at 2.0 s
+
+
+def test_follow_face_caps_the_number_of_positions(monkeypatch):
+    samples = ([0.2] * 6 + [0.8] * 6) * 40
+    monkeypatch.setattr(facecrop, "MAX_POSITIONS", 10)
+    monkeypatch.setattr(facecrop, "sample_frames", lambda *a: iter(samples))
+    monkeypatch.setattr(facecrop, "track", lambda frames, detect: list(frames))
+    monkeypatch.setattr(facecrop, "scene_cuts", lambda *a: [])
+    positions, _ = follow_face(None, 0.0, 96.0, None)
+    assert 1 <= len(positions) <= 10
 
 
 def test_face_layout_without_a_face_is_the_center_crop():
@@ -104,6 +126,13 @@ def test_download_rejects_a_wrong_checksum(tmp_path):
     with pytest.raises(FaceCropUnavailable, match="checksum"):
         facecrop.download_model(dest, opener=lambda *a, **k: io.BytesIO(b"not the model"))
     assert not dest.exists()
+
+
+def test_interrupted_download_is_reported_not_raised_raw(tmp_path):
+    def opener(*args, **kwargs):
+        raise http.client.IncompleteRead(b"half")
+    with pytest.raises(FaceCropUnavailable, match="could not download"):
+        facecrop.download_model(tmp_path / "model.onnx", opener=opener)
 
 
 def test_model_path_prefers_explicit_file(tmp_path, monkeypatch):
@@ -168,6 +197,14 @@ def test_follow_face_keeps_the_face_centered_across_a_cut(tmp_path, start):
 
 
 @needs_ffmpeg
+def test_render_accepts_many_positions(tmp_path):
+    positions = [(n * 0.01, 0.2 if n % 2 else 0.8) for n in range(MAX_POSITIONS)]
+    out = render_clip(two_shot_video(tmp_path), 0.0, 4.0, "face", 360, 640, tmp_path / "out", "clip_01",
+                      build_ass([], 360, 640), positions=positions)
+    assert out.stat().st_size > 0
+
+
+@needs_ffmpeg
 def test_center_crop_loses_the_off_center_face(tmp_path):
     """The control for the test above."""
     out = render_clip(two_shot_video(tmp_path), 0.0, 2.0, "crop", 360, 640, tmp_path / "out", "clip_01",
@@ -196,4 +233,16 @@ def test_real_model_loads_when_available():
         pytest.skip("face model not downloaded yet")
     assert cv2.__version__
     detect = facecrop.load_detector(cached)
+    assert detect(np.zeros((360, 640, 3), np.uint8)) == []
+
+
+def test_real_model_loads_from_a_non_ascii_folder(tmp_path):
+    pytest.importorskip("cv2")
+    cached = facecrop.cache_dir() / facecrop.MODEL_NAME
+    if not cached.is_file():
+        pytest.skip("face model not downloaded yet")
+    folder = tmp_path / "Jos\u00e9 \u5f20"
+    folder.mkdir()
+    shutil.copy(cached, folder / facecrop.MODEL_NAME)
+    detect = facecrop.load_detector(folder / facecrop.MODEL_NAME)
     assert detect(np.zeros((360, 640, 3), np.uint8)) == []

@@ -77,12 +77,12 @@ How it frames each clip:
 
 - It looks for faces in 5 frames per second and follows the biggest one. It stays with that face unless another is clearly bigger.
 - The crop holds still while the face stays close to where it was. Once the face has been somewhere else for about a second, the crop jumps there. If the footage has a camera cut at that point, the jump lands on the cut.
-- If it finds no face in a clip, you get the center crop.
+- If it finds no face in a clip, or only in a frame or two, you get the center crop.
 - The positions it used are saved per clip under `framing` in `clips.json`.
 
 The first run downloads OpenCV's [YuNet face model](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) (MIT license, about 230 KB), checks it against a fixed SHA-256, and keeps it in `~/.cache/amagi-clipper` (set `AMAGI_CLIPPER_CACHE` to move it). To use a copy you already have, pass `--face-model` or set `AMAGI_CLIPPER_FACE_MODEL`. Detection runs on your computer.
 
-Face tracking adds time. On a 4-core test PC, a 14 second clip from a 1080p source took 23 to 40 seconds to cut with `face` and 8 to 15 seconds with `crop`.
+Face tracking adds time. On a 4-core test PC, a 14 second clip from a 1080p source took 23 to 53 seconds to cut with `face` and 8 to 15 seconds with `crop`.
 
 ## Real output
 
