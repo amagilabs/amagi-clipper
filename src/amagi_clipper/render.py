@@ -4,17 +4,24 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from .facecrop import crop_x_expr
 from .media import require
 
-LAYOUTS = ("crop", "blur", "audiogram")
+LAYOUTS = ("crop", "face", "blur", "audiogram")
 
 
-def filter_graph(layout: str, width: int, height: int, ass_name: str, bg: str = "0x111827") -> str:
-    """Build the -filter_complex string. ass_name must be a bare filename (ffmpeg runs in its folder)."""
+def filter_graph(layout: str, width: int, height: int, ass_name: str, bg: str = "0x111827",
+                 positions: list[tuple[float, float]] | None = None) -> str:
+    """Build the -filter_complex string. ass_name must be a bare filename (ffmpeg runs in its folder).
+
+    positions (layout "face"): (start time, face center as a share of width) pairs. Without them
+    the face layout is the same as the center crop.
+    """
     subs = f"subtitles=filename='{ass_name}'"
     w, h = width, height
-    if layout == "crop":
-        return (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,"
+    if layout in ("crop", "face"):
+        x = f":x='{crop_x_expr(positions)}'" if layout == "face" and positions else ""
+        return (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}{x},setsar=1,"
                 f"format=yuv420p,{subs}[v]")
     if layout == "blur":
         return (f"[0:v]split[a][b];"
@@ -40,13 +47,14 @@ def ffmpeg_cmd(src: Path, start: float, duration: float, graph: str, out_name: s
 
 
 def render_clip(src: Path, start: float, duration: float, layout: str, width: int, height: int,
-                out_dir: Path, stem: str, ass_text: str, crf: int = 20) -> Path:
+                out_dir: Path, stem: str, ass_text: str, crf: int = 20,
+                positions: list[tuple[float, float]] | None = None) -> Path:
     """Write <stem>.ass and <stem>.mp4 into out_dir and return the mp4 path."""
     require("ffmpeg")
     out_dir.mkdir(parents=True, exist_ok=True)
     ass_name, mp4_name = f"{stem}.ass", f"{stem}.mp4"
     (out_dir / ass_name).write_text(ass_text, encoding="utf-8")
-    graph = filter_graph(layout, width, height, ass_name)
+    graph = filter_graph(layout, width, height, ass_name, positions=positions)
     # Run inside out_dir so the subtitles filter gets a bare filename: Windows drive
     # letters and backslashes need awkward escaping inside a filter graph.
     cmd = ffmpeg_cmd(src.resolve(), start, duration, graph, mp4_name, crf)

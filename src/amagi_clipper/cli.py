@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import __version__
 from .captions import build_ass, build_srt, shift
+from .facecrop import follow_face, load_detector
 from .media import ToolMissing, extract_audio, fmt_ts, log, probe, transcribe
 from .render import LAYOUTS, render_clip
 from .score import Clip, cut_points, rank
@@ -44,8 +45,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"], help="where whisper runs (default: auto, uses an NVIDIA GPU if present)")
     p.add_argument("--language", default=None, help="spoken language code such as en; default: detect")
     p.add_argument("--layout", default="auto", choices=("auto",) + LAYOUTS,
-                   help="crop = fill the frame, blur = whole picture over a blurred copy, audiogram = waveform; "
+                   help="crop = fill the frame from the center, face = fill the frame and follow the speaker's face, "
+                        "blur = whole picture over a blurred copy, audiogram = waveform; "
                         "default: crop for video, audiogram for audio-only input")
+    p.add_argument("--face-model", type=Path, default=None,
+                   help="--layout face: path to the YuNet .onnx model (default: downloaded once to ~/.cache/amagi-clipper)")
     p.add_argument("--size", type=parse_size, default=(1080, 1920), help="output WIDTHxHEIGHT (default: 1080x1920)")
     p.add_argument("--font", default="Arial", help="caption font family (default: Arial)")
     p.add_argument("--font-size", type=int, default=None, help="caption font size in pixels (default: 5%% of height)")
@@ -135,6 +139,14 @@ def main(argv: list[str] | None = None) -> int:
         if not info["has_audio"]:
             print(f"amagi-clipper: {src} has no audio track", file=sys.stderr)
             return 2
+        layout = args.layout
+        if layout == "auto":
+            layout = "crop" if info["has_video"] else "audiogram"
+        if layout != "audiogram" and not info["has_video"]:
+            print(f"amagi-clipper: --layout {layout} needs a video track; {src.name} is audio-only", file=sys.stderr)
+            return 2
+        # Load before transcribing, so a missing dependency fails in seconds rather than after Whisper.
+        detector = load_detector(args.face_model) if layout == "face" and not args.dry_run else None
         run_dir = Path(args.outdir) / run_name(src)
         run_dir.mkdir(parents=True, exist_ok=True)
         data = get_transcript(args, src, run_dir)
@@ -144,12 +156,6 @@ def main(argv: list[str] | None = None) -> int:
                   f"({len(data['words'])} words transcribed). Try a lower --min.", file=sys.stderr)
             return 1
 
-        layout = args.layout
-        if layout == "auto":
-            layout = "crop" if info["has_video"] else "audiogram"
-        if layout != "audiogram" and not info["has_video"]:
-            print(f"amagi-clipper: --layout {layout} needs a video track; {src.name} is audio-only", file=sys.stderr)
-            return 2
         width, height = args.size
 
         records = []
@@ -157,16 +163,24 @@ def main(argv: list[str] | None = None) -> int:
             start, end = cut_points(clip, info["duration"])
             stem = f"clip_{i:02d}"
             file = None
+            positions = None
             if not args.dry_run:
                 words = shift(clip.words, start)
                 ass = build_ass(words, width, height, args.font, args.font_size, args.highlight,
                                 upper=not args.no_upper, clip_end=end - start,
                                 headline=clip.hook if layout == "audiogram" and not args.no_headline else None)
+                if detector:
+                    positions, seen = follow_face(src.resolve(), start, end - start, detector)
+                    log(f"{stem}: face in {seen:.0%} of samples, {len(positions)} framing position(s)"
+                        if positions else f"{stem}: no face found, using the center crop")
                 log(f"rendering {stem} [{fmt_ts(start)}-{fmt_ts(end)}] score {clip.score:.1f}")
-                render_clip(src, start, end - start, layout, width, height, run_dir, stem, ass)
+                render_clip(src, start, end - start, layout, width, height, run_dir, stem, ass, positions=positions)
                 (run_dir / f"{stem}.srt").write_text(build_srt(words), encoding="utf-8")
                 file = f"{stem}.mp4"
-            records.append(clip_record(i, clip, start, end, file))
+            record = clip_record(i, clip, start, end, file)
+            if positions is not None:
+                record["framing"] = [{"t": round(t, 3), "x": round(x, 4)} for t, x in positions]
+            records.append(record)
         write_report(run_dir, src, records, args)
     except ToolMissing as e:
         print(f"amagi-clipper: {e}", file=sys.stderr)
